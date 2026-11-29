@@ -1,9 +1,15 @@
 services:
   server:
+    environment:
+      # fakts finds the login under platformdirs' user_state_dir, $XDG_STATE_HOME/arkitekt. Not
+      # mounted under ~/.local: the image has no ~/.local, so Docker would create ~/.local and
+      # ~/.local/state owned by root, and pymmcore-plus and Jupyter, which write to
+      # ~/.local/share, would fail and stop ImSwitch's imcontrol module from loading.
+      - XDG_STATE_HOME=/home/pi/arkitekt/imswitch
     volumes:
-      # ImSwitch's Arkitekt login (the session fakts keeps per app and server), so that a new
-      # container reconnects without asking for an approval again
-      - /home/pi/arkitekt/imswitch:/home/pi/.local/state/arkitekt
+      # ImSwitch's Arkitekt login (the session fakts keeps per app and server, in arkitekt/), so
+      # that a new container reconnects without asking for an approval again
+      - /home/pi/arkitekt/imswitch:/home/pi/arkitekt/imswitch
       # This machine's Arkitekt hub (the arkitekt-hub deployment), for the Arkitekt panel: its
       # state as arkitekt-hub-connect writes it (nothing secret), and the host's D-Bus, so the
       # panel can connect the hub. polkit lets pi start only the hub's units over it (see
