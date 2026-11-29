@@ -1,6 +1,8 @@
 services:
   server:
-    image: ghcr.io/openuc2/imswitch:sha-6e793c7@sha256:644c6491fb19cb6786a6de4f6cf3488b39e5ead54041faa928f166a20056f5d4
+    # master after #333 and #336: its arkitekt client (rekuest 15) names a spec_version and speaks
+    # agent protocol 2, which the arkitekt-hub's rekuest-takt:23 requires for registration
+    image: ghcr.io/openuc2/imswitch:sha-100456b@sha256:d3781edbd3eb62a445655aa322e24e2ed7ac6b6e6a419b8d54dc00937c0e4972
     volumes:
       - /etc/machine-id:/etc/machine-id:ro
       # The host's name (= the Wi-Fi hotspot SSID), shown on the HAT's status display. Without this
