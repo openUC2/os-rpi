@@ -73,7 +73,12 @@ The hub advertises the addresses the machine has when it connects (LAN, hotspot,
   konstruktor's own compose file, and the next boot hands them back to Forklift.
 - **Updates:** the images move only together with the konstruktor release in `forklift-package.yml`
   and `arkitekt-hub-setup`, because that release writes the configs for them. updatecli skips this
-  file.
+  file and these images. rekuest and mikro apply their own migrations at every start
+  (`arkitekt-service run migrate`), so a newer image never serves the schema of an older one.
+- **Agents:** rekuest-takt 23 registers only agents that name a `spec_version` and speak agent
+  protocol 2, i.e. the Python `rekuest` client 15.0.0 or newer (ImSwitch from `sha-100456b`).
+  Older ones are refused: "this agent names no spec_version, so it is older than this server
+  accepts".
 
 ## Moving a hub that konstruktor started
 
