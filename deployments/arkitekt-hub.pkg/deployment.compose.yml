@@ -93,7 +93,11 @@ services:
   rekuest:
     image: jhnnsrs/rekuest:23@sha256:40bdb16342411f4c75928093f07beddff5d1f087e76c9763a19d0019fe1d46ef
     entrypoint: *wait-for-config
-    command: [arkitekt-service, serve]
+    # `serve` alone never migrates: konstruktor migrates once when it creates or connects the hub,
+    # for the images it pinned. A newer image here would then serve an older schema, and
+    # rekuest-takt waits for the missing migrations until Forklift fails the apply. `run migrate`
+    # applies nothing (and repeats the idempotent setup) when the schema is current.
+    command: [/bin/sh, -c, arkitekt-service run migrate && exec arkitekt-service serve]
     environment:
       HUB_CONFIG: rekuest.yaml
     depends_on: &on-storage
@@ -114,7 +118,7 @@ services:
   mikro:
     image: jhnnsrs/mikro:15@sha256:c529ae2662b5a8c4ae1c931ec758068d104c3d2905423e0cd9aca5800c89360f
     entrypoint: *wait-for-config
-    command: [arkitekt-service, serve]
+    command: [/bin/sh, -c, arkitekt-service run migrate && exec arkitekt-service serve] # as rekuest
     environment:
       HUB_CONFIG: mikro.yaml
     depends_on: *on-storage
@@ -135,6 +139,9 @@ services:
       # then the container only waits, and "unhealthy" would make Forklift fail the whole apply
       # (and fall back to the previous pallet at the next boot).
       test: [CMD-SHELL, test ! -e /workspace/config.yaml || takt healthcheck]
+      # takt listens only once rekuest has migrated, which takes minutes on a Pi after an image
+      # update. The image's own check gives up after about two.
+      start_period: 5m
     depends_on:
       db:
         condition: service_healthy

@@ -54,6 +54,15 @@ autodiscovery:
           - ghcr.io/sargassum-world/pslocal # temporarily unmaintained; only used in a test package
         # Moves only with the konstruktor release that writes the hub's configs (see the file)
         - path: deployments/arkitekt-hub.pkg/deployment.compose.yml
+        # The path rule alone did not stop #355 and #356 (rekuest and takt 19 -> 23), so the hub's
+        # images are also ignored by name; they appear in no other Compose file
+        - images:
+          - jhnnsrs/daten
+          - jhnnsrs/init
+          - jhnnsrs/mikro
+          - jhnnsrs/rekuest
+          - jhnnsrs/rekuest-takt
+          - jhnnsrs/reporter
       # -patch:
       versionfilter:
         kind: semver
