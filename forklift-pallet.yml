@@ -1,4 +1,4 @@
-forklift-version: v0.8.0-alpha.7
+forklift-version: v0.9.0-alpha.0
 
 pallet:
   path: github.com/openUC2/os-rpi
