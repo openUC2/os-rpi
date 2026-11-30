@@ -13,7 +13,7 @@ on:
       - opened
       - synchronize
       - reopened
-      - auto_merge_enabled  # needed for PRs opened via CI workflows without PATs
+      - auto_merge_enabled # needed for PRs opened via CI workflows without PATs
   merge_group:
   workflow_dispatch:
 
@@ -23,7 +23,6 @@ jobs:
       fail-fast: false
       matrix:
         forklift-version:
-          - 0.8.0
           - 0.9.0-alpha.1
         platform:
           - runner: ubuntu-26.04-arm
