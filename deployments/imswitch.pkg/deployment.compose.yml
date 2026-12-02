@@ -1,6 +1,6 @@
 services:
   server:
-    image: ghcr.io/openuc2/imswitch:sha-4f21287
+    image: ghcr.io/openuc2/imswitch:sha-fefff3b
     volumes:
       - /etc/machine-id:/etc/machine-id:ro
       # The host's name (= the Wi-Fi hotspot SSID), shown on the HAT's status display. Without this
