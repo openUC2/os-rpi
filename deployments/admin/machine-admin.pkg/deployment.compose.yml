@@ -1,7 +1,6 @@
 services:
-
   server:
-    image: ghcr.io/openuc2/machine-admin:0.1.7-alpha.1@sha256:d91cd4a7625090772053d4cdcbce54534a01575fae94d360caa9686c68cd137a
+    image: ghcr.io/openuc2/machine-admin:0.1.7-beta.0@sha256:d6960a93db4428cc38d35a2ed17b349271b403b31f8ddd6cc750ec27de7fe111
     command: server
     user: 1000:1000
     environment:

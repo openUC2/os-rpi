@@ -1,6 +1,6 @@
 services:
   server:
-    image: ghcr.io/openuc2/docs:26.11.23@sha256:d36e548ee4be7391a038388f613aa4a56ebafd42b45f645c43b41f87ade5b928
+    image: ghcr.io/openuc2/docs:26.12.3@sha256:f4b5a4b1b61a5ba570ccecf97086655550892e556975a020e012b0bc4fdc9881
     volumes:
       - server-data:/data
       - server-config:/config
