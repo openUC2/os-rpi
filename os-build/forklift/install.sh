@@ -12,6 +12,12 @@ pallet_upgrade_version_query="$1"
 # Install Forklift
 "$config_files_root/download-forklift.sh" "/usr/bin"
 
+# Install version-selection shim for Forklift
+file="/usr/bin/forklift"
+sudo cp "$config_files_root$file" "$file"
+sudo mkdir -p /var/lib/forklift/bin
+forklift --version
+
 # Add the necessary systemd units
 sudo cp "$config_files_root"/usr/lib/systemd/system/* /usr/lib/systemd/system/
 sudo cp "$config_files_root"/usr/lib/systemd/system-preset/* /usr/lib/systemd/system-preset/

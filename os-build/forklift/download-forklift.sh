@@ -14,5 +14,8 @@ echo "Downloading forklift v$version ($arch) to $tmp_bin/forklift..."
 curl -L "https://github.com/forklift-run/forklift/releases/download/v$version/forklift_${version}_linux_${arch}.tar.gz" |
   tar -C "$tmp_bin" -xz forklift
 
-echo "Moving $tmp_bin/forklift to $parent/forklift..."
-mv "$tmp_bin/forklift" "$parent/forklift" 2>/dev/null || sudo mv "$tmp_bin/forklift" "$parent/forklift"
+echo "Moving $tmp_bin/forklift to $parent/forklift-$version..."
+mv "$tmp_bin/forklift" "$parent/forklift.$version" 2>/dev/null ||
+  sudo mv "$tmp_bin/forklift" "$parent/forklift.$version"
+ln -s "$parent/forklift.$version" "$parent/forklift.factory" 2>/dev/null ||
+  sudo ln -s "$parent/forklift.$version" "$parent/forklift.factory"
