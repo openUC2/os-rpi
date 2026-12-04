@@ -1,9 +1,9 @@
 #!/bin/bash -eux
-# The Forklift pallet github.com/PlanktoScope/pallet-standard provides the standard configuration of
+# The Forklift pallet github.com/openUC2/os-rpi provides the standard configuration of
 # Forklift package deployments of Docker containerized applications, OS config files, and systemd
-# system services for the PlanktoScope software distribution. This script integrates that pallet
-# into the PlanktoScope OS's filesystem by installing Forklift and providing some systemd units
-# which set up bind mounts and overlay filesystems to bootstrap the configs managed by Forklift.
+# system services for openUC2 OS. This script integrates that pallet into openUC2 OS's filesystem by
+# installing Forklift and providing some systemd units which set up bind mounts and overlay
+# filesystems to bootstrap the configs managed by Forklift.
 
 config_files_root=$(dirname "$(realpath "$BASH_SOURCE")")
 
@@ -11,6 +11,12 @@ pallet_upgrade_version_query="$1"
 
 # Install Forklift
 "$config_files_root/download-forklift.sh" "/usr/bin"
+
+# Install version-selection shim for Forklift
+file="/usr/bin/forklift"
+sudo cp "$config_files_root$file" "$file"
+sudo mkdir -p /var/lib/forklift/bin
+forklift --version
 
 # Add the necessary systemd units
 sudo cp "$config_files_root"/usr/lib/systemd/system/* /usr/lib/systemd/system/
