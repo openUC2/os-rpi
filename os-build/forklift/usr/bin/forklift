@@ -11,7 +11,7 @@ fallback_binary="/usr/bin/forklift.factory"
 
 latest=$(
   for path in "$binaries_dir"/forklift.v*; do
-    if [[ ! -x $path || ! -f $path ]]; then
+    if [[ ! -f $path || ! -x $path ]]; then
       continue
     fi
 
@@ -29,8 +29,8 @@ latest=$(
   done | sort -V | tail -n 1
 )
 
+latest=${latest%_}
 if [ "$latest" != "" ]; then
-  latest=${latest%_}
   exec "$binaries_dir/forklift.$latest" "$@"
 fi
 
