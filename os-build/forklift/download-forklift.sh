@@ -19,3 +19,7 @@ mv "$tmp_bin/forklift" "$parent/forklift.$version" 2>/dev/null ||
   sudo mv "$tmp_bin/forklift" "$parent/forklift.$version"
 ln -s "$parent/forklift.$version" "$parent/forklift.factory" 2>/dev/null ||
   sudo ln -s "$parent/forklift.$version" "$parent/forklift.factory"
+
+# The following symlink is replaced by a version-selection shim during OS installation, but it's
+# added for convenience during CI before the OS image is fully built:
+sudo ln -s "$parent/forklift.factory" "$parent/forklift"
