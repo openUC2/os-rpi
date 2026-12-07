@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+set -eu
+
+binaries_dir="/var/lib/forklift/bin"
+fallback_binary="/usr/bin/forklift.factory"
+
+# Note: this assumes that the SemVer-style version strings are formatted as
+# `vMAJOR.MINOR.PATCH[-PRERELEASE.N]`, where the PRERELEASE string matches /[a-zA-Z]/ and is
+# alphabetically ordered, and MAJOR, MINOR, PATH, and N are nonnegative integers with no leading
+# zeros (except `0` itself), and there is no build metadata.
+
+latest=$(
+  for path in "$binaries_dir"/forklift.v*; do
+    if [[ ! -f $path || ! -x $path ]]; then
+      continue
+    fi
+
+    version=${path##*/forklift.}
+    if [[ ! $version =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-([a-zA-Z]+)\.(0|[1-9][0-9]*))?$ ]]; then
+      continue
+    fi
+
+    if [[ $version != *-* ]]; then
+      version="${version}_"
+    fi
+
+    printf '%s\n' "$version"
+  done | sort -V | tail -n 1
+)
+
+if [ "$latest" != "" ]; then
+  latest=${latest%_}
+  exec "$binaries_dir/forklift.$latest" "$@"
+fi
+
+exec "$fallback_binary" "$@"

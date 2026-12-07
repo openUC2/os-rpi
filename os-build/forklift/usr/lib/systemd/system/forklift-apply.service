@@ -5,6 +5,7 @@ After=docker.service
 
 [Service]
 Type=oneshot
+ExecStartPre=forklift --version
 Environment=FORKLIFT_STAGE_STORE=/var/lib/forklift/stages
 ExecStart=forklift stage apply
 RemainAfterExit=yes
