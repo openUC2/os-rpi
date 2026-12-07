@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -eux
 
 binaries_dir="/var/lib/forklift/bin"
 fallback_binary="/usr/bin/forklift.factory"
@@ -23,6 +24,7 @@ latest=$(
       version="${version}_"
     fi
 
+    printf '%s\n' "$version" >&2
     printf '%s\n' "$version"
   done | sort -V | tail -n 1
 )
