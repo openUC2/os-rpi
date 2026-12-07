@@ -11,10 +11,12 @@ pallet_upgrade_version_query="$1"
 
 # Install Forklift
 "$config_files_root/download-forklift.sh" "/usr/bin"
+ls -l /usr/bin/forklift*
 
 # Install version-selection shim for Forklift
 file="/usr/bin/forklift"
 sudo cp "$config_files_root$file" "$file"
+ls -l /usr/bin/forklift*
 sudo mkdir -p /var/lib/forklift/bin
 forklift --version
 

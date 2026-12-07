@@ -24,12 +24,12 @@ latest=$(
       version="${version}_"
     fi
 
-    printf '%s\n' "$version" >&2
     printf '%s\n' "$version"
   done | sort -V | tail -n 1
 )
 
 latest=${latest%_}
+echo "$latest" >&2
 if [ "$latest" != "" ]; then
   exec "$binaries_dir/forklift.$latest" "$@"
 fi
