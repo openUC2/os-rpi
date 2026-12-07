@@ -15,6 +15,7 @@ ls -l /usr/bin/forklift*
 
 # Install version-selection shim for Forklift
 file="/usr/bin/forklift"
+sudo rm "$file" # symlink created by download-forklift.sh, which we'll replace with a shim
 sudo cp "$config_files_root$file" "$file"
 ls -l /usr/bin/forklift*
 sudo mkdir -p /var/lib/forklift/bin

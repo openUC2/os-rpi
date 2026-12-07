@@ -15,12 +15,9 @@ curl -L "https://github.com/forklift-run/forklift/releases/download/v$version/fo
   tar -C "$tmp_bin" -xz forklift
 
 echo "Moving $tmp_bin/forklift to $parent/forklift-$version..."
-mv "$tmp_bin/forklift" "$parent/forklift.$version" 2>/dev/null ||
-  sudo mv "$tmp_bin/forklift" "$parent/forklift.$version"
-ln -s "$parent/forklift.$version" "$parent/forklift.factory" 2>/dev/null ||
-  sudo ln -s "$parent/forklift.$version" "$parent/forklift.factory"
+sudo mv "$tmp_bin/forklift" "$parent/forklift.$version"
+sudo ln -s "$parent/forklift.$version" "$parent/forklift.factory"
 
 # The following symlink is replaced by a version-selection shim during OS installation, but it's
 # added for convenience during CI before the OS image is fully built:
-ln -s "$parent/forklift.$version" "$parent/forklift" ||
-  sudo ln -s "$parent/forklift.$version" "$parent/forklift"
+sudo ln -s "$parent/forklift.$version" "$parent/forklift"

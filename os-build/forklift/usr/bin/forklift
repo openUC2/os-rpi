@@ -28,9 +28,8 @@ latest=$(
   done | sort -V | tail -n 1
 )
 
-latest=${latest%_}
-echo "$latest" >&2
 if [ "$latest" != "" ]; then
+  latest=${latest%_}
   exec "$binaries_dir/forklift.$latest" "$@"
 fi
 
