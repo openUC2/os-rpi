@@ -116,7 +116,7 @@ services:
     restart: unless-stopped
 
   mikro:
-    image: jhnnsrs/mikro:16@sha256:bf25370793d9f5f8d778d1859c2bf8431eeac90e94cb4457c612a86f090f5042
+    image: jhnnsrs/mikro:16@sha256:dcee1aeda8f84151d715bf81b89ea92600e642e5927301a3b18caf21c7a25309
     entrypoint: *wait-for-config
     command: [/bin/sh, -c, arkitekt-service run migrate && exec arkitekt-service serve] # as rekuest
     environment:
