@@ -128,7 +128,7 @@ services:
     restart: unless-stopped
 
   rekuest-takt:
-    image: jhnnsrs/rekuest-takt:23@sha256:d2780f62d3cfb3f11bed759b04f0f771dec5bfe6d1e2ddc819013ca8b2346f34
+    image: jhnnsrs/rekuest-takt:23@sha256:67c06af6831ed21135a3d0c632607f6479c295727e5d0f6cd3192dc42a050536
     entrypoint: *wait-for-config
     command: [takt]
     environment:
