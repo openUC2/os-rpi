@@ -1,10 +1,15 @@
 polkit.addRule(function(action, subject) {
-  // The ImSwitch container runs as pi; it may only start the pallet upgrade unit, nothing else.
+  // The ImSwitch container runs as pi; it may only start the pallet upgrade units, nothing else:
+  // imswitch-pallet-upgrade.service (stored upgrade query) and
+  // imswitch-pallet-upgrade@<version>.service (a systemd-escaped branch, tag or commit name; the
+  // unit's script checks the unescaped name again).
+  var unit = action.lookup("unit");
   if (
     action.id == "org.freedesktop.systemd1.manage-units" &&
-    action.lookup("unit") == "imswitch-pallet-upgrade.service" &&
     action.lookup("verb") == "start" &&
-    subject.user == "pi"
+    subject.user == "pi" &&
+    (unit == "imswitch-pallet-upgrade.service" ||
+      /^imswitch-pallet-upgrade@[A-Za-z0-9._\\-]{1,400}\.service$/.test(unit))
   ) {
     return polkit.Result.YES;
   }
