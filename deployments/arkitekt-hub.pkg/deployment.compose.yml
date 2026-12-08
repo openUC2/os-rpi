@@ -168,7 +168,7 @@ services:
 
   reporter:
     # Tells the coordination server how the hub is doing, once the hub is connected to it.
-    image: jhnnsrs/reporter:latest@sha256:ef63bc5cd46754e55030ce7a09c75b208b9ad737ac319be63c470f6ca53dda4f
+    image: jhnnsrs/reporter:latest@sha256:04986173f4c9155fbbe7642f3ae90a3fc0accd35a70c50679a7282a3b9081d97
     entrypoint:
       - /bin/sh
       - -c
