@@ -236,8 +236,16 @@ features:
     provides:
       file-exports:
         - description: >-
+            Script run by the pallet upgrade services: `forklift plt upgrade --force` (optionally
+            to a picked version) && `forklift stage apply`; "no upgrade found" is not a failure
+          target: overlays/usr/libexec/imswitch-pallet-upgrade
+        - description: >-
             systemd service run by ImSwitch's (experimental) pallet upgrade button:
-            `forklift plt upgrade --force && forklift stage apply`
+            upgrades to the stored upgrade query
           target: overlays/usr/lib/systemd/system/imswitch-pallet-upgrade.service
-        - description: polkit rule letting pi (the ImSwitch container user) start only that service
+        - description: >-
+            systemd service template run by ImSwitch's pallet upgrade button for a picked
+            version (instance = systemd-escaped branch, tag or commit)
+          target: overlays/usr/lib/systemd/system/imswitch-pallet-upgrade@.service
+        - description: polkit rule letting pi (the ImSwitch container user) start only those services
           target: overlays/usr/share/polkit-1/rules.d/20-imswitch-pallet-upgrade.rules

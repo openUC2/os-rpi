@@ -8,7 +8,8 @@ Type=oneshot
 # Same as running the commands in an SSH session as pi, which owns the local pallet:
 User=pi
 # The output goes into the ImSwitch config folder, which is bind-mounted into the ImSwitch
-# container, so that ImSwitch can show it. Both commands share one ExecStart because `truncate:`
-# would re-truncate the file for each ExecStart.
+# container, so that ImSwitch can show it. One ExecStart, because `truncate:` would re-truncate
+# the file for each ExecStart.
 StandardOutput=truncate:/home/pi/ImSwitchConfig/pallet-upgrade.log
-ExecStart=bash -c 'forklift plt upgrade --force && forklift stage apply'
+StandardError=inherit
+ExecStart=/usr/libexec/imswitch-pallet-upgrade
