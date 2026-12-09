@@ -1,0 +1,13 @@
+[Unit]
+Description=Switch the local Forklift pallet to %I and apply it (EXPERIMENTAL, started from ImSwitch)
+
+[Service]
+# Like imswitch-pallet-upgrade.service, for a version picked in ImSwitch: the instance is a
+# systemd-escaped branch, tag or commit of the pallet (e.g. imswitch-pallet-upgrade@edge.service,
+# imswitch-pallet-upgrade@feat-arkitekt\x2dhub.service for feat/arkitekt-hub). %I is passed to the
+# script as an argument, not as shell code.
+Type=oneshot
+User=pi
+StandardOutput=truncate:/home/pi/ImSwitchConfig/pallet-upgrade.log
+StandardError=inherit
+ExecStart=/usr/libexec/imswitch-pallet-upgrade %I

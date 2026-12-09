@@ -44,11 +44,11 @@ services:
     restart: unless-stopped
 
   redis:
-    image: redis:8.12.0@sha256:3c4881844c6421f29fb9f9e8ca4f573d9fbdfb35967d65834504b6994cf6cd3b
+    image: redis:8.12.2@sha256:ff2d5c1a874e9405c678240a9ba675906e78947d50cd564d34bcf6ba4c6125da
     restart: unless-stopped
 
   rustfs:
-    image: rustfs/rustfs:latest@sha256:ee717072290bec9b11abfc0365f8310b00df1cd9b3639943edae47bdef05044a
+    image: rustfs/rustfs:latest@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c
     environment:
       RUSTFS_ACCESS_KEY_FILE: /run/hub-secrets/RUSTFS_ACCESS_KEY
       RUSTFS_SECRET_KEY_FILE: /run/hub-secrets/RUSTFS_SECRET_KEY
@@ -91,7 +91,7 @@ services:
         condition: service_started
 
   rekuest:
-    image: jhnnsrs/rekuest:23@sha256:40bdb16342411f4c75928093f07beddff5d1f087e76c9763a19d0019fe1d46ef
+    image: jhnnsrs/rekuest:23@sha256:cfadc441fb68f6bee47a9891c029e74971e27a528d75d352b88f6a824356fdd7
     entrypoint: *wait-for-config
     # `serve` alone never migrates: konstruktor migrates once when it creates or connects the hub,
     # for the images it pinned. A newer image here would then serve an older schema, and
@@ -116,7 +116,7 @@ services:
     restart: unless-stopped
 
   mikro:
-    image: jhnnsrs/mikro:15@sha256:c529ae2662b5a8c4ae1c931ec758068d104c3d2905423e0cd9aca5800c89360f
+    image: jhnnsrs/mikro:16@sha256:0d309a29931679deb766ea80ccc6cf5f2fe6121e8a94c6762b23935033ee9944
     entrypoint: *wait-for-config
     command: [/bin/sh, -c, arkitekt-service run migrate && exec arkitekt-service serve] # as rekuest
     environment:
@@ -128,7 +128,7 @@ services:
     restart: unless-stopped
 
   rekuest-takt:
-    image: jhnnsrs/rekuest-takt:23@sha256:d2780f62d3cfb3f11bed759b04f0f771dec5bfe6d1e2ddc819013ca8b2346f34
+    image: jhnnsrs/rekuest-takt:23@sha256:67c06af6831ed21135a3d0c632607f6479c295727e5d0f6cd3192dc42a050536
     entrypoint: *wait-for-config
     command: [takt]
     environment:
@@ -156,7 +156,7 @@ services:
     restart: unless-stopped
 
   gateway:
-    image: caddy:2.11.9@sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b
+    image: caddy:2.11.9@sha256:05d7be1eb161002c57802c6e55758fb833decec4de0ad085a91306d42c7dba41
     command: [caddy, run, --config, /hub/configs/Caddyfile, --adapter, caddyfile]
     ports:
       - 2754:80
@@ -168,7 +168,7 @@ services:
 
   reporter:
     # Tells the coordination server how the hub is doing, once the hub is connected to it.
-    image: jhnnsrs/reporter:latest@sha256:ef63bc5cd46754e55030ce7a09c75b208b9ad737ac319be63c470f6ca53dda4f
+    image: jhnnsrs/reporter:latest@sha256:04986173f4c9155fbbe7642f3ae90a3fc0accd35a70c50679a7282a3b9081d97
     entrypoint:
       - /bin/sh
       - -c

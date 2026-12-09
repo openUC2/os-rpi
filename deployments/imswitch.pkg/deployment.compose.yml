@@ -1,6 +1,6 @@
 services:
   server:
-    image: ghcr.io/openuc2/imswitch:sha-e18aa84
+    image: ghcr.io/openuc2/imswitch:sha-e18aa84@sha256:3f1c12662887f212d09306312535550ac163901924bd4371f7482229f96b57e0
     volumes:
       - /etc/machine-id:/etc/machine-id:ro
       # The host's name (= the Wi-Fi hotspot SSID), shown on the HAT's status display. Without this
@@ -12,11 +12,11 @@ services:
       - /run/udev:/run/udev:ro
       - /dev:/dev
     device_cgroup_rules:
-      - 'a 188:* rwm' # USB serial devices (such as the openUC2 HAT+), e.g. /dev/ttyUSB0
-      - 'a 166:* rwm' # USB serial devices (such as SeeedStudio XIAO microcontrollers), e.g. /dev/ttyACM0
+      - "a 188:* rwm" # USB serial devices (such as the openUC2 HAT+), e.g. /dev/ttyUSB0
+      - "a 166:* rwm" # USB serial devices (such as SeeedStudio XIAO microcontrollers), e.g. /dev/ttyACM0
       # - 'a 204:* rwm' # Serial devices, e.g. /dev/ttyAMA0
-      - 'a 81:* rwm' # libcamera-based cameras, e.g. /dev/video0
-      - 'a 511:* rwm' # libcamera-based cameras, e.g. /dev/media0
+      - "a 81:* rwm" # libcamera-based cameras, e.g. /dev/video0
+      - "a 511:* rwm" # libcamera-based cameras, e.g. /dev/media0
       # - 'a 89:* rwm' # I2C devices, e.g. /dev/i2c-1
       # - 'a 254:* rwm' # GPIO devices, e.g. /dev/gpiochip0
       # - 'a 235:* rwm' # GPIO devices, e.g. /dev/gpiomem0
@@ -53,7 +53,7 @@ services:
     # This service ensures that root isn't the owner of /home/pi/Datasets and
     # /home/pi/ImSwitchConfig, since Docker auto-creates those paths if they didn't exist before
     # for the bind mounts, and Docker creates such directories with root ownership.
-    image: docker.io/library/alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+    image: docker.io/library/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
     network_mode: none
     volumes:
       - /home/pi/Datasets:/home/pi/Datasets

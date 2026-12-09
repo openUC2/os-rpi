@@ -1,7 +1,6 @@
 services:
-
   server:
-    image: ghcr.io/openuc2/machine-admin:0.1.7-alpha.1@sha256:d91cd4a7625090772053d4cdcbce54534a01575fae94d360caa9686c68cd137a
+    image: ghcr.io/openuc2/machine-admin:0.1.7-beta.0@sha256:d6960a93db4428cc38d35a2ed17b349271b403b31f8ddd6cc750ec27de7fe111
     command: server
     user: 1000:1000
     environment:
@@ -62,7 +61,7 @@ services:
   volume-setup:
     # This service ensures that pi is the owner of the secrets volume, since Docker creates it with
     # root ownership.
-    image: docker.io/library/alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+    image: docker.io/library/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
     networks:
       - sidecar
     volumes:
