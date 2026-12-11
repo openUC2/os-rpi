@@ -1,0 +1,50 @@
+services:
+  server:
+    image: ghcr.io/openuc2/newswitch:sha-353f7f3
+    # The backend writes its log, its history and its accounts into the working directory, so that
+    # folder is on the host: in the image they would be lost with every new container.
+    working_dir: /home/pi/NewSwitchConfig
+    # config.yaml describes this machine's hardware. The first boot starts with an example from the
+    # image (a simulated camera and the first Hikrobot camera); replace it with the machine's own.
+    command:
+      - sh
+      - -c
+      - >-
+        test -e config.yaml ||
+        cp /opt/newswitch/backend/configs/camTest_config.yaml config.yaml;
+        exec python /opt/newswitch/backend/main.py
+    volumes:
+      - /etc/machine-id:/etc/machine-id:ro
+      - /home/pi/NewSwitchConfig:/home/pi/NewSwitchConfig
+      # newswitch saves acquired images to /tmp/newswitch/images and camera recordings to
+      # backend/data/recordings; neither path can be configured yet
+      - /home/pi/Datasets/newswitch:/tmp/newswitch
+      - /home/pi/Datasets/newswitch:/opt/newswitch/backend/data
+      - /run/udev:/run/udev:ro
+      - /dev:/dev
+    device_cgroup_rules:
+      - "a 188:* rwm" # USB serial devices (such as the openUC2 HAT+), e.g. /dev/ttyUSB0
+      - "a 166:* rwm" # USB serial devices (such as SeeedStudio XIAO microcontrollers), e.g. /dev/ttyACM0
+      - "a 189:* rwm" # USB devices (such as Hikrobot USB3 cameras), e.g. /dev/bus/usb/004/002
+    group_add:
+      - tty
+      - dialout
+      - video
+      - plugdev
+    environment:
+      - NEWSWITCH_MODE=hardware # or: virtual
+      - NEWSWITCH_CONFIG=/home/pi/NewSwitchConfig/config.yaml
+      - NEWSWITCH_AUTH_DB=/home/pi/NewSwitchConfig/auth.db
+    depends_on:
+      volume-setup:
+        condition: service_completed_successfully
+    restart: always
+
+  volume-setup:
+    # Docker creates a missing bind-mount path owned by root; the server runs as pi.
+    image: docker.io/library/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+    network_mode: none
+    volumes:
+      - /home/pi/Datasets:/home/pi/Datasets
+      - /home/pi/NewSwitchConfig:/home/pi/NewSwitchConfig
+    command: 'sh -c "mkdir -p /home/pi/Datasets/newswitch && chown 1000:1000 /home/pi/Datasets && chown -R 1000:1000 /home/pi/Datasets/newswitch /home/pi/NewSwitchConfig"'
