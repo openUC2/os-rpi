@@ -28,7 +28,7 @@ x-wait-for-config: &wait-for-config
 
 services:
   db:
-    image: jhnnsrs/daten:latest@sha256:5d00dc2000b833b9f9a7dea625d5d3516e9b5ee870f41c2381546040fcbaa043
+    image: jhnnsrs/daten:latest@sha256:371172f1d08b368efeb4b65a84ed8f7a046688621da418a22bac4a0b90216c65
     environment:
       POSTGRES_MULTIPLE_DATABASES: rekuest_main,mikro_main
       POSTGRES_USER_FILE: /run/hub-secrets/POSTGRES_USER
