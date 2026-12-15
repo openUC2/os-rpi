@@ -9,7 +9,7 @@
 # (oom_score_adj), and it gets a quarter of ImSwitch's CPU weight while both are busy (cpu_shares).
 services:
   processing-worker:
-    image: ghcr.io/openuc2/uc2-deconvolution:latest
+    image: ghcr.io/openuc2/uc2-deconvolution:latest@sha256:545127c249023aad40ee261a13c48f3cc1f8b207da6ade68ef89d9f517bd4cb3
     networks:
       - processing
     oom_score_adj: 1000
