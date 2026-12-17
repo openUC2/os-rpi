@@ -1,0 +1,70 @@
+package:
+  description: Microscope control server (the successor of ImSwitch)
+  maintainers:
+    - name: Ethan Li
+      email: lietk12@gmail.com
+    - name: Benedict Diederich
+      email: benedictdied@gmail.com
+  license: GPL-3.0-or-later
+  sources:
+    - https://github.com/openUC2/newswitch
+
+deployment:
+  compose-files:
+    - deployment.compose.yml
+
+features:
+  frontend:
+    description: Provides access to the microscope control server
+    compose-files:
+      - frontend.compose.yml
+    requires:
+      networks:
+        - description: Overlay network for Caddy to connect to upstream services
+          name: caddy-ingress
+      services:
+        - tags: [caddy-docker-proxy]
+          port: 80
+          protocol: http
+    provides:
+      services:
+        - description: newswitch graphical user interface and API
+          port: 80
+          protocol: http
+          paths:
+            - /newswitch
+            - /newswitch/*
+      file-exports:
+        - target: shared/machine-portal-common/templates/home/apps/10-newswitch.item.partial.tmpl
+        - target: shared/machine-portal-common/templates/home/apps/10-newswitch.item.simple.partial.tmpl
+  frontend-untrusted:
+    description: Provides untrusted access to the microscope control server
+    compose-files:
+      - frontend-untrusted.compose.yml
+    requires:
+      networks:
+        - description: Overlay network for Caddy to connect to upstream services
+          name: caddy-ingress-untrusted
+      services:
+        - tags: [caddy-docker-proxy]
+          port: 8000
+          protocol: http
+    provides:
+      services:
+        - description: newswitch graphical user interface and API
+          port: 8000
+          protocol: http
+          paths:
+            - /newswitch
+            - /newswitch/*
+      file-exports:
+        - target: shared/machine-portal-common/templates/home/apps/10-newswitch.item.partial.tmpl
+        - target: shared/machine-portal-common/templates/home/apps/10-newswitch.item.simple.partial.tmpl
+  hikrobot-cameras:
+    description: Support for Hikrobot cameras
+    provides:
+      file-exports:
+        - target: overlays/etc/sysctl.d/80-newswitch-hikrobot-cameras.conf
+        - target: overlays/usr/lib/udev/rules.d/65-newswitch-hikrobot-cameras.rules
+        - description: USB buffer memory for USB3 cameras
+          target: overlays/usr/lib/tmpfiles.d/newswitch-hikrobot-cameras.conf

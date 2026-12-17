@@ -1,0 +1,6 @@
+package: /deployments/newswitch.pkg
+features:
+  - frontend
+  - frontend-untrusted
+  - hikrobot-cameras
+disabled: false
