@@ -91,7 +91,7 @@ services:
         condition: service_started
 
   rekuest:
-    image: jhnnsrs/rekuest:23@sha256:e27452ec4e2d153d5600c2970718b250f13b4e270ae223de6b1e8251f6455f65
+    image: jhnnsrs/rekuest:23@sha256:b1bf374b295a5a71c8e64b78132fd1ed8846412a45e1ee3c766dd016faf62275
     entrypoint: *wait-for-config
     # `serve` alone never migrates: konstruktor migrates once when it creates or connects the hub,
     # for the images it pinned. A newer image here would then serve an older schema, and
@@ -116,7 +116,7 @@ services:
     restart: unless-stopped
 
   mikro:
-    image: jhnnsrs/mikro:16@sha256:6a941eb78942fb02772503ff1dfcc2ee29ffa8439c04a2b37a8da210dbe81a94
+    image: jhnnsrs/mikro:17@sha256:42ad1528eb10df2c1e793e58d180b12ff85ac553f5309330ed771f1fbb845465
     entrypoint: *wait-for-config
     command: [/bin/sh, -c, arkitekt-service run migrate && exec arkitekt-service serve] # as rekuest
     environment:
@@ -128,7 +128,7 @@ services:
     restart: unless-stopped
 
   rekuest-takt:
-    image: jhnnsrs/rekuest-takt:23@sha256:781573e451535e5aa44a89ea16f37ab4cd40c11567f9adaa1ade35846511309a
+    image: jhnnsrs/rekuest-takt:23@sha256:e4f0eea6b4708b49074ade659ea572cad67a99e55f097a4a24962a86e5ff1c18
     entrypoint: *wait-for-config
     command: [takt]
     environment:
