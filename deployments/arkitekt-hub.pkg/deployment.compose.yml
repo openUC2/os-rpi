@@ -91,7 +91,7 @@ services:
         condition: service_started
 
   rekuest:
-    image: jhnnsrs/rekuest:23@sha256:b1bf374b295a5a71c8e64b78132fd1ed8846412a45e1ee3c766dd016faf62275
+    image: jhnnsrs/rekuest:23@sha256:f31bfad664a760dc45eeba92c8ab69c5c6268d10da1fb96a5259fe1c8f9a8492
     entrypoint: *wait-for-config
     # `serve` alone never migrates: konstruktor migrates once when it creates or connects the hub,
     # for the images it pinned. A newer image here would then serve an older schema, and
