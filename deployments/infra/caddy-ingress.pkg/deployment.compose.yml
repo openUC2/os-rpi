@@ -26,7 +26,7 @@ services:
       caddy.auto_https: disable_redirects
 
   external:
-    image: docker.io/library/caddy:2.11.9@sha256:05d7be1eb161002c57802c6e55758fb833decec4de0ad085a91306d42c7dba41
+    image: docker.io/library/caddy:2.11.9@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
     network_mode: host
     volumes:
       - type: bind
@@ -49,7 +49,7 @@ services:
   ensure-external-caddyfile:
     # This service ensures that a valid Caddyfile exists as a fallback even if
     # /run/caddy-ingress/external doesn't exist, so that the container can start successfully
-    image: docker.io/library/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+    image: docker.io/library/alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
     volumes:
       - /run/caddy-ingress/external:/etc/caddy
       - ./external.Caddyfile-fallback:/run/caddy/Caddyfile-fallback

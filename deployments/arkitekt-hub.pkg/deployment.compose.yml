@@ -28,7 +28,7 @@ x-wait-for-config: &wait-for-config
 
 services:
   db:
-    image: jhnnsrs/daten:latest@sha256:5d00dc2000b833b9f9a7dea625d5d3516e9b5ee870f41c2381546040fcbaa043
+    image: jhnnsrs/daten:latest@sha256:371172f1d08b368efeb4b65a84ed8f7a046688621da418a22bac4a0b90216c65
     environment:
       POSTGRES_MULTIPLE_DATABASES: rekuest_main,mikro_main
       POSTGRES_USER_FILE: /run/hub-secrets/POSTGRES_USER
@@ -44,7 +44,7 @@ services:
     restart: unless-stopped
 
   redis:
-    image: redis:8.12.2@sha256:ff2d5c1a874e9405c678240a9ba675906e78947d50cd564d34bcf6ba4c6125da
+    image: redis:8.12.2@sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030
     restart: unless-stopped
 
   rustfs:
@@ -91,7 +91,7 @@ services:
         condition: service_started
 
   rekuest:
-    image: jhnnsrs/rekuest:23@sha256:cfadc441fb68f6bee47a9891c029e74971e27a528d75d352b88f6a824356fdd7
+    image: jhnnsrs/rekuest:23@sha256:b1bf374b295a5a71c8e64b78132fd1ed8846412a45e1ee3c766dd016faf62275
     entrypoint: *wait-for-config
     # `serve` alone never migrates: konstruktor migrates once when it creates or connects the hub,
     # for the images it pinned. A newer image here would then serve an older schema, and
@@ -116,7 +116,7 @@ services:
     restart: unless-stopped
 
   mikro:
-    image: jhnnsrs/mikro:16@sha256:0d309a29931679deb766ea80ccc6cf5f2fe6121e8a94c6762b23935033ee9944
+    image: jhnnsrs/mikro:17@sha256:42ad1528eb10df2c1e793e58d180b12ff85ac553f5309330ed771f1fbb845465
     entrypoint: *wait-for-config
     command: [/bin/sh, -c, arkitekt-service run migrate && exec arkitekt-service serve] # as rekuest
     environment:
@@ -128,7 +128,7 @@ services:
     restart: unless-stopped
 
   rekuest-takt:
-    image: jhnnsrs/rekuest-takt:23@sha256:67c06af6831ed21135a3d0c632607f6479c295727e5d0f6cd3192dc42a050536
+    image: jhnnsrs/rekuest-takt:23@sha256:e4f0eea6b4708b49074ade659ea572cad67a99e55f097a4a24962a86e5ff1c18
     entrypoint: *wait-for-config
     command: [takt]
     environment:
@@ -156,7 +156,7 @@ services:
     restart: unless-stopped
 
   gateway:
-    image: caddy:2.11.9@sha256:05d7be1eb161002c57802c6e55758fb833decec4de0ad085a91306d42c7dba41
+    image: caddy:2.11.9@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
     command: [caddy, run, --config, /hub/configs/Caddyfile, --adapter, caddyfile]
     ports:
       - 2754:80
@@ -168,7 +168,7 @@ services:
 
   reporter:
     # Tells the coordination server how the hub is doing, once the hub is connected to it.
-    image: jhnnsrs/reporter:latest@sha256:04986173f4c9155fbbe7642f3ae90a3fc0accd35a70c50679a7282a3b9081d97
+    image: jhnnsrs/reporter:latest@sha256:758c0d4f8cfa3ec2512d4607ca3e8c025c9b601982bebc53388ed678eebb6a45
     entrypoint:
       - /bin/sh
       - -c
