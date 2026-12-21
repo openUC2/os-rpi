@@ -1,6 +1,6 @@
 services:
   server:
-    image: ghcr.io/openuc2/newswitch:sha-353f7f3
+    image: ghcr.io/openuc2/newswitch:sha-4d98417
     # The backend writes its log, its history and its accounts into the working directory, so that
     # folder is on the host: in the image they would be lost with every new container.
     working_dir: /home/pi/NewSwitchConfig
