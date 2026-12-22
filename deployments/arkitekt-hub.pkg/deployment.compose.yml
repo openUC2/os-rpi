@@ -44,11 +44,11 @@ services:
     restart: unless-stopped
 
   redis:
-    image: redis:8.12.2@sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030
+    image: redis:8.12.2@sha256:f0f308ce3b9a22a57e11df9e8d7fdfc48daf4351c3ca3d2c017a2fb0e9df071a
     restart: unless-stopped
 
   rustfs:
-    image: rustfs/rustfs:latest@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c
+    image: rustfs/rustfs:latest@sha256:2b7ab5b97481d4670de29826b09999ec809ad94e1825cec39642023477742620
     environment:
       RUSTFS_ACCESS_KEY_FILE: /run/hub-secrets/RUSTFS_ACCESS_KEY
       RUSTFS_SECRET_KEY_FILE: /run/hub-secrets/RUSTFS_SECRET_KEY
@@ -91,7 +91,7 @@ services:
         condition: service_started
 
   rekuest:
-    image: jhnnsrs/rekuest:23@sha256:b1bf374b295a5a71c8e64b78132fd1ed8846412a45e1ee3c766dd016faf62275
+    image: jhnnsrs/rekuest:23@sha256:f31bfad664a760dc45eeba92c8ab69c5c6268d10da1fb96a5259fe1c8f9a8492
     entrypoint: *wait-for-config
     # `serve` alone never migrates: konstruktor migrates once when it creates or connects the hub,
     # for the images it pinned. A newer image here would then serve an older schema, and
@@ -116,7 +116,7 @@ services:
     restart: unless-stopped
 
   mikro:
-    image: jhnnsrs/mikro:17@sha256:42ad1528eb10df2c1e793e58d180b12ff85ac553f5309330ed771f1fbb845465
+    image: jhnnsrs/mikro:17@sha256:26f5f83b68ef34e82682dce31aa9b31945837a69defb88ae94073e35548b9205
     entrypoint: *wait-for-config
     command: [/bin/sh, -c, arkitekt-service run migrate && exec arkitekt-service serve] # as rekuest
     environment:
@@ -128,7 +128,7 @@ services:
     restart: unless-stopped
 
   rekuest-takt:
-    image: jhnnsrs/rekuest-takt:23@sha256:e4f0eea6b4708b49074ade659ea572cad67a99e55f097a4a24962a86e5ff1c18
+    image: jhnnsrs/rekuest-takt:23@sha256:fca2653086882b92b7f4eb064959f52a282ce82fe3102855d95185315e9602a9
     entrypoint: *wait-for-config
     command: [takt]
     environment:
