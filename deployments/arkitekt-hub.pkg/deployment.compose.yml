@@ -44,7 +44,7 @@ services:
     restart: unless-stopped
 
   redis:
-    image: redis:8.12.2@sha256:f0f308ce3b9a22a57e11df9e8d7fdfc48daf4351c3ca3d2c017a2fb0e9df071a
+    image: redis:8.12.2@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
     restart: unless-stopped
 
   rustfs:
@@ -91,7 +91,7 @@ services:
         condition: service_started
 
   rekuest:
-    image: jhnnsrs/rekuest:23@sha256:f31bfad664a760dc45eeba92c8ab69c5c6268d10da1fb96a5259fe1c8f9a8492
+    image: jhnnsrs/rekuest:23@sha256:9c67baadb9d79fc0583f76d488c85fe24451ae324d197c81a5081721f60a1670
     entrypoint: *wait-for-config
     # `serve` alone never migrates: konstruktor migrates once when it creates or connects the hub,
     # for the images it pinned. A newer image here would then serve an older schema, and
@@ -116,7 +116,7 @@ services:
     restart: unless-stopped
 
   mikro:
-    image: jhnnsrs/mikro:17@sha256:60013a052f522ee58abcc3e391d71d5b2e91a1697b77c76c7db7e84c6af4b93b
+    image: jhnnsrs/mikro:18@sha256:08955a2fe0e33f60159b2ce227b148d24e6b1f130359510bf412ffd561c40471
     entrypoint: *wait-for-config
     command: [/bin/sh, -c, arkitekt-service run migrate && exec arkitekt-service serve] # as rekuest
     environment:
@@ -128,7 +128,7 @@ services:
     restart: unless-stopped
 
   rekuest-takt:
-    image: jhnnsrs/rekuest-takt:23@sha256:fca2653086882b92b7f4eb064959f52a282ce82fe3102855d95185315e9602a9
+    image: jhnnsrs/rekuest-takt:23@sha256:c758837147baebef661bfb32c2b14366c9bfd998a1717a48bd6fc4dd5722fb19
     entrypoint: *wait-for-config
     command: [takt]
     environment:
@@ -168,7 +168,7 @@ services:
 
   reporter:
     # Tells the coordination server how the hub is doing, once the hub is connected to it.
-    image: jhnnsrs/reporter:latest@sha256:758c0d4f8cfa3ec2512d4607ca3e8c025c9b601982bebc53388ed678eebb6a45
+    image: jhnnsrs/reporter:latest@sha256:69c7bd485b9f506e015a87b493105c1689af17479176e3bbd26a8d04a87a1108
     entrypoint:
       - /bin/sh
       - -c
