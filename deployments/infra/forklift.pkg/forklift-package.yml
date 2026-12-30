@@ -18,6 +18,8 @@ deployment:
       - description: systemdm timer to periodically regenerate Forklift-related versioning report
         target: overlays/usr/lib/systemd/system/report-versioning-forklift.timer
       - target: overlays/etc/systemd/system/multi-user.target.wants/report-versioning-forklift.timer
+      - description: Drop-in that lets Forklift start the apps one after the other, because all at once can crash it
+        target: overlays/etc/systemd/system/forklift-apply.service.d/50-no-parallel.conf
       # Landing page template partials
       - target: shared/machine-portal-common/templates/home/advanced/sys-infra/app-mgmt/10-forklift.item.partial.tmpl
 
