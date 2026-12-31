@@ -1,6 +1,6 @@
 services:
   server:
-    image: ghcr.io/youseetoo/firmware-image-server:sha-a730155@sha256:bc2dca8e4d51935993f2e8c84767557653ba3f8cef27930c7c96ad0ed0058d10
+    image: ghcr.io/youseetoo/firmware-image-server:sha-6e89263@sha256:f710da597f53d99207a8bdc3cb7d12600efdd2e6cca43f60c82bf8019b5096d2
     volumes:
       - server-data:/data
       - server-config:/config
