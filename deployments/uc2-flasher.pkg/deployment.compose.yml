@@ -1,6 +1,6 @@
 services:
   server:
-    image: ghcr.io/youseetoo/uc2-flasher:0.1.0-beta.0@sha256:dbf47f842bf1ff171e68c30b36d4b0c3b5ec2432a714963662ad2566b2af2288
+    image: ghcr.io/youseetoo/uc2-flasher:sha-15c875d@sha256:d7f2baf83c1bb392d7c9e8d759d63e4dc45c15f6c5fde25b33ee97293130935a
     volumes:
       - /dev:/dev
       - /run/udev:/run/udev:ro
